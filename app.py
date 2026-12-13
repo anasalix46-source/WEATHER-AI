@@ -81,7 +81,10 @@ selected_city = st.selectbox(
 )
 
 # FETCH LATEST AVAILABLE HISTORICAL WEATHER DATA
-
+@st.cache_data(ttl=3600)
+def fetch_weather(url):
+    with urllib.request.urlopen(url, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
 if st.button("Predict Weather"):
 
     try:
@@ -125,14 +128,7 @@ if st.button("Predict Weather"):
                 headers={"User-Agent": "WeatherCastAI"}
             )
 
-            with urllib.request.urlopen(
-                request,
-                timeout=30
-            ) as response:
-
-                api_data = json.loads(
-                    response.read().decode("utf-8")
-                )
+            api_data = fetch_weather(url)
 
         if "daily" not in api_data:
 
