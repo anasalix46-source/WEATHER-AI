@@ -34,7 +34,7 @@ def load_model():
 try:
 
     model_data = load_model()
-
+    st.write("Installed Scikit-learn Version:", sklearn.__version__)
     model = model_data["model"]
     scaler = model_data["scaler"]
     features = model_data["features"]
